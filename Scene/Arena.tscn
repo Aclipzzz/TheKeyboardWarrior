@@ -4,7 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://pvntv54do51u" path="res://Prefabs/Enemy.tscn" id="1_t5upn"]
 [ext_resource type="Script" uid="uid://ctf1w8ft1hu2u" path="res://Script/spawn_Manager.gd" id="3_fuv7h"]
 
-[node name="Control" type="Control" unique_id=1863175934 node_paths=PackedStringArray("WritingPad")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jjay"]
+bg_color = Color(0.22704199, 0.09390969, 0.17795572, 1)
+
+[node name="Control" type="Control" unique_id=1863175934 node_paths=PackedStringArray("WritingPad", "Point_text", "camera")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,22 +16,27 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8jr3t")
 WritingPad = NodePath("TextEdit")
+Point_text = NodePath("CurrentPoint")
+camera = NodePath("Camera2D")
+
+[node name="Panel" type="Panel" parent="." unique_id=1164123327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6jjay")
 
 [node name="CurrentPoint" type="RichTextLabel" parent="." unique_id=103543764]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -176.0
-offset_top = -300.0
-offset_right = 186.0
-offset_bottom = -233.0
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 72.0
 grow_horizontal = 2
-grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 46
-text = "HellowWorld"
+text = "points"
 horizontal_alignment = 1
 
 [node name="TextEdit" type="TextEdit" parent="." unique_id=1152639570]
@@ -38,14 +46,20 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -180.0
-offset_top = -192.0
-offset_right = 180.0
-offset_bottom = -160.0
+offset_left = -392.0
+offset_top = -104.0
+offset_right = 392.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_font_sizes/font_size = 36
 
 [node name="Spawwner" type="Node2D" parent="." unique_id=687834933]
 position = Vector2(576, 264)
 script = ExtResource("3_fuv7h")
 Enemy = ExtResource("1_t5upn")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2038528383]
+position = Vector2(576, 328)
+
+[connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]

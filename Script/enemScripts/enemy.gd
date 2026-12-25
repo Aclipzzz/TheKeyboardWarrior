@@ -11,7 +11,9 @@ func _ready() -> void:
 	pass
 	
 func _Set_Enemy():
-	Global.points += 1
 	var CurrentWord = List.words.pick_random()
+	if str(CurrentWord) == Global.currnet_Text:
+		_Set_Enemy()
+		return
 	Global.currnet_Text = str(CurrentWord)
 	typingText.text = str(CurrentWord)

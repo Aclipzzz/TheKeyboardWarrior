@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_jdly4")
-words = Array[String](["abcd", "1234", "12345", "wow", "eagames", "lala"])
+words = Array[String](["bug", "lag", "bit", "deadlock", "infinite", "override", "terminal", "protocol", "overflow", "rom", "bios", "overflow", "infinite", "vector", "packet", "trojan", "port", "compile", "backdoor"])
 metadata/_custom_type_script = "uid://i18nuge0fawp"

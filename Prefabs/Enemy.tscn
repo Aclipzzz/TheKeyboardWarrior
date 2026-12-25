@@ -16,9 +16,9 @@ mesh = SubResource("BoxMesh_6jjay")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=540442226]
 offset_left = -104.0
-offset_top = -104.0
+offset_top = -120.0
 offset_right = 96.0
 offset_bottom = -64.0
+theme_override_font_sizes/normal_font_size = 33
 text = "text"
 horizontal_alignment = 1
-vertical_alignment = 1
