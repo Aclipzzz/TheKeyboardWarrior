@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://pvntv54do51u"]
+
+[ext_resource type="Script" uid="uid://djr63d2krsdwk" path="res://Script/enemScripts/enemy.gd" id="1_ec04k"]
+[ext_resource type="Resource" uid="uid://bb5lghvpwfqup" path="res://Resources/Enemy.tres" id="2_3d7i0"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6jjay"]
+
+[node name="Enemy" type="Sprite2D" unique_id=827937276 node_paths=PackedStringArray("typingText")]
+script = ExtResource("1_ec04k")
+List = ExtResource("2_3d7i0")
+typingText = NodePath("RichTextLabel")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=437857886]
+scale = Vector2(126.82229, 126.82229)
+mesh = SubResource("BoxMesh_6jjay")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=540442226]
+offset_left = -104.0
+offset_top = -104.0
+offset_right = 96.0
+offset_bottom = -64.0
+text = "text"
+horizontal_alignment = 1
+vertical_alignment = 1

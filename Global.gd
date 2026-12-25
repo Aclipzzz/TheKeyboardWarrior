@@ -1,4 +1,7 @@
 extends Node
 
 
-var Word_Bank_Boss_1 = ["sword", "fighting","wind","kite"]
+var currnet_Text: String = ""
+var points:int
+
+signal SlimeEnemy(Name: String)

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="enemy_spawn_list" format=3 uid="uid://elkkojrq51l1"]
+
+[ext_resource type="Script" uid="uid://ce52axxx0cp33" path="res://Resources/ResourceScript/Enemy_Spawn_List.gd" id="1_66adc"]
+
+[resource]
+script = ExtResource("1_66adc")
+metadata/_custom_type_script = "uid://ce52axxx0cp33"

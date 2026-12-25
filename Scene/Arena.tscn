@@ -1,30 +1,35 @@
 [gd_scene format=3 uid="uid://cy1olsvq76xqe"]
 
-[ext_resource type="PackedScene" uid="uid://pvntv54do51u" path="res://Prefabs/Enemy_1.tscn" id="1_t5upn"]
+[ext_resource type="Script" uid="uid://cbyw4wsxx3rtj" path="res://Script/GameManager.gd" id="1_8jr3t"]
+[ext_resource type="PackedScene" uid="uid://pvntv54do51u" path="res://Prefabs/Enemy.tscn" id="1_t5upn"]
+[ext_resource type="Script" uid="uid://ctf1w8ft1hu2u" path="res://Script/spawn_Manager.gd" id="3_fuv7h"]
 
-[node name="Control" type="Control" unique_id=1863175934]
+[node name="Control" type="Control" unique_id=1863175934 node_paths=PackedStringArray("WritingPad")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_8jr3t")
+WritingPad = NodePath("TextEdit")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=103543764]
+[node name="CurrentPoint" type="RichTextLabel" parent="." unique_id=103543764]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -184.0
-offset_top = -332.0
-offset_right = 178.0
-offset_bottom = -265.0
+offset_left = -176.0
+offset_top = -300.0
+offset_right = 186.0
+offset_bottom = -233.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 46
 text = "HellowWorld"
+horizontal_alignment = 1
 
 [node name="TextEdit" type="TextEdit" parent="." unique_id=1152639570]
 layout_mode = 1
@@ -36,9 +41,11 @@ anchor_bottom = 1.0
 offset_left = -180.0
 offset_top = -192.0
 offset_right = 180.0
-offset_bottom = -64.0
+offset_bottom = -160.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Enemy" parent="." unique_id=1908029639 instance=ExtResource("1_t5upn")]
+[node name="Spawwner" type="Node2D" parent="." unique_id=687834933]
 position = Vector2(576, 264)
+script = ExtResource("3_fuv7h")
+Enemy = ExtResource("1_t5upn")

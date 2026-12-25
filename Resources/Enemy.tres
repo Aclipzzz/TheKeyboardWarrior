@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Enemy_WordBank" format=3 uid="uid://bb5lghvpwfqup"]
+
+[ext_resource type="Script" uid="uid://i18nuge0fawp" path="res://Resources/ResourceScript/Enemy_WordBank.gd" id="1_jdly4"]
+
+[resource]
+script = ExtResource("1_jdly4")
+words = Array[String](["abcd", "1234", "12345", "wow", "eagames", "lala"])
+metadata/_custom_type_script = "uid://i18nuge0fawp"
