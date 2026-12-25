@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://pvntv54do51u"]
+
+[ext_resource type="Script" uid="uid://djr63d2krsdwk" path="res://Script/enemScripts/enemy_1.gd" id="1_ec04k"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6jjay"]
+
+[node name="Enemy" type="Node2D" unique_id=1908029639]
+script = ExtResource("1_ec04k")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=437857886]
+scale = Vector2(126.82229, 126.82229)
+mesh = SubResource("BoxMesh_6jjay")
