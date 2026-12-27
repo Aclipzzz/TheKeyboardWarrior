@@ -2,22 +2,32 @@
 
 [ext_resource type="Script" uid="uid://cbyw4wsxx3rtj" path="res://Script/GameManager.gd" id="1_8jr3t"]
 [ext_resource type="PackedScene" uid="uid://pvntv54do51u" path="res://Prefabs/Enemy.tscn" id="1_t5upn"]
+[ext_resource type="FontFile" uid="uid://d2mm4r4e2e6wh" path="res://BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="2_27ow1"]
+[ext_resource type="Script" uid="uid://cnacy4lsls3tv" path="res://addons/godfeel/core/godfeel_player.gd" id="2_h354c"]
+[ext_resource type="Resource" uid="uid://naciho5ofcjr" path="res://addons/godfeel/presets/heavy_hit.tres" id="3_27ow1"]
 [ext_resource type="Script" uid="uid://ctf1w8ft1hu2u" path="res://Script/spawn_Manager.gd" id="3_fuv7h"]
+[ext_resource type="AudioStream" uid="uid://dydb6u8sya8nd" path="res://typing.mp3" id="7_wi21m"]
+[ext_resource type="Script" uid="uid://pvuijwn5trdk" path="res://Script/TimeManager.gd" id="8_3w8rl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jjay"]
 bg_color = Color(0.22704199, 0.09390969, 0.17795572, 1)
 
-[node name="Control" type="Control" unique_id=1863175934 node_paths=PackedStringArray("WritingPad", "Point_text", "camera")]
+[node name="Control" type="Control" unique_id=1863175934 node_paths=PackedStringArray("WritingPad", "Point_text", "camera", "Wave_point_txt", "Currentpoint", "typing_Aduio")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(576, 324)
 script = ExtResource("1_8jr3t")
 WritingPad = NodePath("TextEdit")
 Point_text = NodePath("CurrentPoint")
 camera = NodePath("Camera2D")
+Wave_point_txt = NodePath("Wave_Point")
+Currentpoint = NodePath("CurrentPoint")
+typing_Aduio = NodePath("typing")
+blabla = ExtResource("7_wi21m")
 
 [node name="Panel" type="Panel" parent="." unique_id=1164123327]
 layout_mode = 1
@@ -33,11 +43,20 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_6jjay")
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
+offset_left = 232.0
+offset_right = -232.0
 offset_bottom = 72.0
 grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("2_27ow1")
 theme_override_font_sizes/normal_font_size = 46
 text = "points"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GodFeelPlayer" type="Node" parent="CurrentPoint" unique_id=661558731]
+script = ExtResource("2_h354c")
+preset = ExtResource("3_27ow1")
+metadata/_custom_type_script = "uid://cnacy4lsls3tv"
 
 [node name="TextEdit" type="TextEdit" parent="." unique_id=1152639570]
 layout_mode = 1
@@ -55,11 +74,42 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 36
 
 [node name="Spawwner" type="Node2D" parent="." unique_id=687834933]
-position = Vector2(576, 264)
+position = Vector2(576, 328)
 script = ExtResource("3_fuv7h")
 Enemy = ExtResource("1_t5upn")
+
+[node name="Enemy" parent="Spawwner" unique_id=827937276 instance=ExtResource("1_t5upn")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2038528383]
 position = Vector2(576, 328)
 
+[node name="Wave" type="RichTextLabel" parent="." unique_id=1245372062]
+layout_mode = 1
+offset_left = 7.0
+offset_right = 199.0
+offset_bottom = 80.0
+theme_override_fonts/normal_font = ExtResource("2_27ow1")
+theme_override_font_sizes/normal_font_size = 60
+text = "Time:"
+
+[node name="Wave_Point" type="RichTextLabel" parent="." unique_id=1485578816]
+layout_mode = 0
+offset_left = 199.0
+offset_right = 447.0
+offset_bottom = 80.0
+theme_override_fonts/normal_font = ExtResource("2_27ow1")
+theme_override_font_sizes/normal_font_size = 60
+text = "0"
+vertical_alignment = 1
+
+[node name="typing" type="AudioStreamPlayer" parent="." unique_id=1062008137]
+stream = ExtResource("7_wi21m")
+volume_db = -16.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1047622093 node_paths=PackedStringArray("time_txt")]
+wait_time = 20.0
+script = ExtResource("8_3w8rl")
+time_txt = NodePath("../Wave_Point")
+
 [connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
+[connection signal="timeout" from="Timer" to="Timer" method="_on_timeout"]

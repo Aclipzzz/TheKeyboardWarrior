@@ -2,23 +2,72 @@
 
 [ext_resource type="Script" uid="uid://djr63d2krsdwk" path="res://Script/enemScripts/enemy.gd" id="1_ec04k"]
 [ext_resource type="Resource" uid="uid://bb5lghvpwfqup" path="res://Resources/Enemy.tres" id="2_3d7i0"]
+[ext_resource type="FontFile" uid="uid://c2atnhrwdg7pu" path="res://VT323-Regular.ttf" id="3_yfbri"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_6jjay"]
 
-[node name="Enemy" type="Sprite2D" unique_id=827937276 node_paths=PackedStringArray("typingText")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jjay"]
+bg_color = Color(0.102472536, 0.06020668, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gaq5w"]
+bg_color = Color(0.424672, 0.68309665, 0.21590018, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_bottom = 5
+border_color = Color(0.028830789, 0.24855754, 0.22405165, 1)
+
+[node name="Enemy" type="Sprite2D" unique_id=827937276 node_paths=PackedStringArray("Health_bar", "typingText")]
 script = ExtResource("1_ec04k")
+health_value = 100
+Health_bar = NodePath("Control/ProgressBar")
 List = ExtResource("2_3d7i0")
-typingText = NodePath("RichTextLabel")
+typingText = NodePath("Control/RichTextLabel")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=437857886]
 scale = Vector2(126.82229, 126.82229)
 mesh = SubResource("BoxMesh_6jjay")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=540442226]
-offset_left = -104.0
-offset_top = -120.0
-offset_right = 96.0
-offset_bottom = -64.0
-theme_override_font_sizes/normal_font_size = 33
+[node name="Control" type="Control" parent="." unique_id=1521969314]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -112.0
+offset_top = -128.0
+offset_right = 104.0
+offset_bottom = -63.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=540442226]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -244.0
+offset_top = -81.0
+offset_right = 308.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.90014255, 0.90014255)
+theme_override_fonts/normal_font = ExtResource("3_yfbri")
+theme_override_font_sizes/normal_font_size = 76
 text = "text"
 horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control" unique_id=441864587]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -48.5
+offset_right = 148.0
+offset_bottom = -21.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_6jjay")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gaq5w")
+value = 100.0

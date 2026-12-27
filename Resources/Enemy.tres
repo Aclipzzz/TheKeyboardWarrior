@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_jdly4")
-words = Array[String](["bug", "lag", "bit", "deadlock", "infinite", "override", "terminal", "protocol", "overflow", "rom", "bios", "overflow", "infinite", "vector", "packet", "trojan", "port", "compile", "backdoor"])
+words = Array[String](["bug", "lag", "bit", "deadlock", "infinite", "override", "terminal", "protocol", "overflow", "rom", "bios", "overflow", "infinite", "vector", "packet", "trojan", "port", "compile", "backdoor", "dash", "bolt", "snap", "rush", "kick", "spin", "jump", "flip", "slam", "zap", "hit", "run", "fast", "drop", "clap", "punch", "turbo", "strike", "momentum", "knockout", "deadline", "scramble", "snapshot", "overdrive", "velocity", "ricochet", "adrenaline", "boom", "ping"])
 metadata/_custom_type_script = "uid://i18nuge0fawp"
