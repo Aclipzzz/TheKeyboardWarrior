@@ -46,7 +46,7 @@ func _CheckAnswer():
 	print("checking")
 	if WritingPad.text.to_lower() == str(Global.currnet_Text.to_lower()):
 		Global.points += 1
-		Global.AddTime.emit(4)
+		Global.AddTime.emit(3)
 		#Global.SlimeEnemy.emit()
 		Global.TakeDamage.emit(25)
 		Point_text.text = str(Global.points)
@@ -92,3 +92,8 @@ func _on_text_edit_gui_input(event: InputEvent) -> void:
 			print("do stuff")
 			_CheckAnswer()
 			get_viewport().set_input_as_handled()
+
+
+func _on_background_music_finished() -> void:
+	#$BackgroundMusic.play()
+	pass # Replace with function body.

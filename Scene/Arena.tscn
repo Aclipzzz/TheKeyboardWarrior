@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://ctf1w8ft1hu2u" path="res://Script/spawn_Manager.gd" id="3_fuv7h"]
 [ext_resource type="AudioStream" uid="uid://dydb6u8sya8nd" path="res://typing.mp3" id="7_wi21m"]
 [ext_resource type="Script" uid="uid://pvuijwn5trdk" path="res://Script/TimeManager.gd" id="8_3w8rl"]
+[ext_resource type="AudioStream" uid="uid://dd6j2pl7wv8k8" path="res://Music.mp3" id="9_cnn3p"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jjay"]
 bg_color = Color(0.22704199, 0.09390969, 0.17795572, 1)
@@ -113,7 +114,31 @@ wait_time = 15.0
 script = ExtResource("8_3w8rl")
 time_txt = NodePath("../Wave_Point")
 
+[node name="CurrentPoint2" type="RichTextLabel" parent="." unique_id=756954855]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 784.0001
+offset_top = 8.0
+offset_right = -27.853516
+offset_bottom = 72.93494
+grow_horizontal = 2
+rotation = -0.0002098158
+scale = Vector2(1.0028671, 1.0020158)
+theme_override_fonts/normal_font = ExtResource("2_27ow1")
+theme_override_font_sizes/normal_font_size = 21
+text = "press enter to submit the code"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="." unique_id=1641916551]
+stream = ExtResource("9_cnn3p")
+volume_db = -15.489
+autoplay = true
+parameters/looping = true
+
 [connection signal="focus_entered" from="TextEdit" to="." method="_on_text_edit_focus_entered"]
 [connection signal="gui_input" from="TextEdit" to="." method="_on_text_edit_gui_input"]
 [connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
 [connection signal="timeout" from="Timer" to="Timer" method="_on_timeout"]
+[connection signal="finished" from="BackgroundMusic" to="." method="_on_background_music_finished"]

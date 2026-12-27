@@ -14,7 +14,7 @@ var start = false
 func _ready() -> void:
 	Global.TakeDamage.connect(_TakeDamage)
 	Global.HasGameStarted.connect(_Set_Enemy)
-	Global.Submit.connect(_wee)
+	Global.Submit.connect(UpdateHealth)
 	
 	pass
 func _process(delta: float) -> void:
@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 		#Global.SlimeEnemy.emit()
 		#queue_free()
 	pass
-func _wee():
+func UpdateHealth():
 	typingText.text = Global.currnet_Text
 	if start == false:
 		Health_bar.value = health_value
