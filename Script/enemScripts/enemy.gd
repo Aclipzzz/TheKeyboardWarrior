@@ -10,12 +10,11 @@ var image:Image
 @export var List:Enemy_WordBank
 @export var typingText:RichTextLabel
 
-
+var start = false	
 func _ready() -> void:
-	
-	Health_bar.value = health_value
-	_Set_Enemy()
 	Global.TakeDamage.connect(_TakeDamage)
+	Global.HasGameStarted.connect(_Set_Enemy)
+	Global.Submit.connect(_wee)
 	
 	pass
 func _process(delta: float) -> void:
@@ -24,7 +23,26 @@ func _process(delta: float) -> void:
 		#print("dead")
 		Global.SlimeEnemy.emit()
 		queue_free()
-
+	#typingText.text == "start typing to start!"
+	#if Global.HasStarted == false:
+		#typingText.text == "start typing to start!"
+	#else:
+		#typingText.text = Global.currnet_Text
+		#if start == false:
+			#Health_bar.value = health_value
+			#_Set_Enemy()
+			#start = true
+	#if health_value <= 1:
+		##print("dead")
+		#Global.SlimeEnemy.emit()
+		#queue_free()
+	pass
+func _wee():
+	typingText.text = Global.currnet_Text
+	if start == false:
+		Health_bar.value = health_value
+		_Set_Enemy()
+		start = true
 func _TakeDamage(damage: int):
 	if health_value <= 1:
 		#print("dead")

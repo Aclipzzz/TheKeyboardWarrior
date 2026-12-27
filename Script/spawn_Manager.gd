@@ -11,6 +11,7 @@ func _ready() -> void:
 
 
 func Sawn_Enemy():
+	Global.AddTime.emit(20)
 	var SpawnEnemy = Enemy.instantiate()
 	#for i in self.get_children():
 	#	i.queue_free()

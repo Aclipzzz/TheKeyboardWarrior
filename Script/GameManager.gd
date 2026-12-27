@@ -21,16 +21,34 @@ extends Control
 func _ready() -> void:
 	Wave_point_txt.text = str(Global.Wave)
 	Point_text.text = str(Global.points)
+	Global.Submit.connect(_CheckAnswer)
 
 
 func _process(delta: float) -> void:
+	pass
 	#currentword_Test.text = str(Global.currnet_Text)
 	#if WritingPad.text == str(Global.currnet_Text):
 	#	print("shiReset")
+	#GodFeel.shake_2d(0.6)
+
+
+func _input(event: InputEvent) -> void:
+	pass
+
+func _on_text_edit_text_changed() -> void:
+	GodFeel.shake_2d(0.35)
+	#typing_Aduio.play()
+	_playAduio()
+	#$AudioStreamPlayer2D.play()
+	pass # Replace with function body.
+
+func _CheckAnswer():
+	print("checking")
 	if WritingPad.text.to_lower() == str(Global.currnet_Text.to_lower()):
 		Global.points += 1
+		Global.AddTime.emit(4)
 		#Global.SlimeEnemy.emit()
-		Global.TakeDamage.emit(50)
+		Global.TakeDamage.emit(25)
 		Point_text.text = str(Global.points)
 		WritingPad.clear()
 		#Currentpoint
@@ -38,22 +56,11 @@ func _process(delta: float) -> void:
 		for i in $Spawwner.get_children():
 		#	print(i)
 			GodFeel.punch_scale(i, Vector2(1.25, 0.8), 0.7)
-	#GodFeel.shake_2d(0.6)
-
-
-func _input(event: InputEvent) -> void:
-	if not WritingPad.has_focus():
-		return
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
-			get_viewport().set_input_as_handled()
-	pass
-func _on_text_edit_text_changed() -> void:
-	GodFeel.shake_2d(0.35)
-	#typing_Aduio.play()
-	_playAduio()
-	#$AudioStreamPlayer2D.play()
-	pass # Replace with function body.
+	else:
+		Global.RemoveTime.emit(5)
+		WritingPad.clear()
+		GodFeel.shake_2d(400000)
+		pass
 
 func _playAduio():
 	var new_Aud = AudioStreamPlayer.new()
@@ -66,3 +73,22 @@ func _playAduio():
 
 func _Finished():
 	pass
+
+
+
+
+func _on_text_edit_focus_entered() -> void:
+#	Global.HasGameStarted.emit()
+	Global.HasGameStarted.emit()
+	pass # Replace with function body.
+
+
+func _on_text_edit_gui_input(event: InputEvent) -> void:
+	#print("do shit")
+	if not WritingPad.has_focus():
+		return
+	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
+			print("do stuff")
+			_CheckAnswer()
+			get_viewport().set_input_as_handled()

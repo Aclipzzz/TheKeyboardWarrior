@@ -71,7 +71,9 @@ offset_right = 392.0
 offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_font_sizes/font_size = 36
+theme_override_fonts/font = ExtResource("2_27ow1")
+theme_override_font_sizes/font_size = 53
+placeholder_text = "start typing!"
 
 [node name="Spawwner" type="Node2D" parent="." unique_id=687834933]
 position = Vector2(576, 328)
@@ -107,9 +109,11 @@ stream = ExtResource("7_wi21m")
 volume_db = -16.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1047622093 node_paths=PackedStringArray("time_txt")]
-wait_time = 20.0
+wait_time = 15.0
 script = ExtResource("8_3w8rl")
 time_txt = NodePath("../Wave_Point")
 
+[connection signal="focus_entered" from="TextEdit" to="." method="_on_text_edit_focus_entered"]
+[connection signal="gui_input" from="TextEdit" to="." method="_on_text_edit_gui_input"]
 [connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]
 [connection signal="timeout" from="Timer" to="Timer" method="_on_timeout"]
